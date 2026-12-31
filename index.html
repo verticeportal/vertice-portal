@@ -64,7 +64,7 @@ render();
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-  const SUPABASE_URL = "https://zexbhpvthijgyjoynlfb.supabase.co/rest/v1/";
+  const SUPABASE_URL = "https://zexbhpvthijgyjoynlfb.supabase.co"
   const SUPABASE_ANON_KEY = "sb_publishable_FuUMbcscItHPHWCCyYeAkw_FoVmmLDz";
 
   const supabase = window.supabase.createClient(
@@ -72,7 +72,23 @@ render();
     SUPABASE_ANON_KEY
   );
 
-  console.log("Conexão com Supabase preparada!");
+  console.log("Conexão com Supabase preparada!"); 
+  async function testarSupabase() {
+  const { data, error } = await supabase
+    .from("categories")
+    .select("*")
+    .limit(5);
+
+  if (error) {
+    console.error("Erro no Supabase:", error.message);
+    return;
+  }
+
+  console.log("Supabase conectado!");
+  console.log("Categorias encontradas:", data);
+}
+
+testarSupabase();
 </script>
 </body>
 </html>
