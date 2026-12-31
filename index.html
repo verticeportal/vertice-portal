@@ -67,14 +67,14 @@ render();
   const SUPABASE_URL = "https://zexbhpvthijgyjoynlfb.supabase.co"
   const SUPABASE_ANON_KEY = "sb_publishable_FuUMbcscItHPHWCCyYeAkw_FoVmmLDz";
 
-  const supabase = window.supabase.createClient(
+  const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_ANON_KEY
   );
 
   console.log("Conexão com Supabase preparada!"); 
   async function testarSupabase() {
-  const { data, error } = await supabase
+  const { data, error } = await supabaseClient
     .from("categories")
     .select("*")
     .limit(5);
